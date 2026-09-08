@@ -1,0 +1,237 @@
+/* ==== Scroll X effect============= */
+.scrollXEffect {
+  animation: ScrollX var(--speed, 50s) linear infinite var(--direction, normal);
+  animation-play-state: var(--initial-play-state, running);
+}
+
+.scrollXEffect:hover {
+  animation-play-state: var(--hover-play-state);
+}
+
+@keyframes ScrollX {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==== Outside edges spin glowing effect===== */
+/* For rotating border use after and for rotating glowing effect use before */
+/* register the custom property for animation */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-glow {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.outsideEdgesSpinEffect {
+  /* z-index: 1; */
+  position: relative;
+  border-radius: var(--content-border-radius);
+}
+
+.outsideEdgesSpinEffect > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* .outsideEdgesSpinEffect * {
+  position: relative;
+  z-index: 2;
+} */
+
+.outsideEdgesSpinEffect::before,
+.outsideEdgesSpinEffect::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    var(--glow-color-stops, #e74c3c, #f1c40f, #2ecc71, #3498db, #e74c3c)
+  );
+  animation: spin-glow 3s linear infinite reverse;
+}
+
+.outsideEdgesSpinEffect::before {
+  display: var(--before-display);
+  inset: var(--inset, -6px);
+  border-radius: var(--before-border-radius);
+  filter: blur(10px);
+  opacity: 0.75;
+}
+
+.outsideEdgesSpinEffect::after {
+  display: var(--after-display);
+  inset: var(--inset, -3px);
+  border-radius: var(--after-border-radius);
+}
+
+/* ==== On hover slide X effect===== */
+
+.OnHoverSlideXEffect {
+  position: relative;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+.OnHoverSlideXContent {
+  position: relative;
+  /* z-index: 2; */
+}
+
+.OnHoverSlideXEffect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--hover-bg-color);
+  transform: translateX(-100%);
+  transition: transform var(--speed, 1s) linear;
+}
+
+.OnHoverSlideXEffect:hover::before {
+  transform: translateX(0%);
+}
+
+/* =========Pseudo Border Effect========== */
+.pseudoBorderEffect {
+  position: relative;
+  /* z-index: 1; */
+}
+
+.pseudoBorderEffect::before {
+  display: var(--before-display);
+  /* z-index: -1; */
+  content: "";
+  position: absolute;
+  width: var(--before-width);
+  height: var(--before-height);
+  inset: var(--before-inset);
+  border: var(--before-border, 10px solid);
+  border-color: var(--before-border-colors);
+  border-radius: var(--before-border-radius);
+}
+
+.pseudoBorderEffect::after {
+  display: var(--after-display);
+  /* z-index: -1; */
+  content: "";
+  position: absolute;
+  width: var(--after-width);
+  height: var(--after-height);
+  inset: var(--after-inset);
+  border: var(--after-border, 10px solid);
+  border-color: var(--after-border-colors);
+  border-radius: var(--after-border-radius);
+  background: var(--after-background);
+}
+
+
+/* =========Pseudo Effect========== */
+.pseudoEffects {
+  position: relative;
+  /* z-index: 1; */
+}
+
+.pseudoEffects::before {
+  display: var(--before-display);
+  /* z-index: -1; */
+  content: "";
+  position: absolute;
+  width: var(--before-width);
+  height: var(--before-height);
+  inset: var(--before-inset);
+  border: var(--before-border, 10px solid);
+  border-color: var(--before-border-colors);
+  border-radius: var(--before-border-radius);
+
+  /* box-shadow:
+    -4px -4px 0 0 white,
+    -8px -8px 0 0 rgb(0, 255, 191),
+    -12px -12px 0 0 green,
+    -16px -16px 0 0 yellow; */
+
+  /* animation: rotate 2s linear infinite; */
+  /* animation: pulseBrightness 2s ease-in-out infinite; */
+}
+
+.pseudoEffects::after {
+  display: var(--after-display);
+  /* z-index: -1; */
+  content: "";
+  position: absolute;
+  width: var(--after-width);
+  height: var(--after-height);
+  inset: var(--after-inset);
+  border: var(--after-border, 10px solid);
+  border-color: var(--after-border-colors);
+  border-radius: var(--after-border-radius);
+  background: var(--after-background);
+
+  /* background: radial-gradient(circle, #e74c3c, #f1c40f, #2ecc71, #3498db); */
+  /* background: linear-gradient(to right, #e74c3c, #f1c40f, #2ecc71, #3498db); */
+  /* background: conic-gradient(#e74c3c, #f1c40f, #2ecc71, #3498db) */
+
+  /* box-shadow:
+    0 0 0 4px white,
+    0 0 0 8px rgb(0, 255, 191),
+    0 0 0 8px green,
+    0 0 0 12px yellow; */
+  /* filter: blur(10); */
+
+  /* box-shadow:
+    4px 4px 0 0 white,
+    8px 8px 0 0 rgb(0, 255, 191),
+    12px 12px 0 0 green,
+    16px 16px 0 0 yellow; */
+
+  /*   background-image:
+    radial-gradient(circle, red 50%, transparent 50%),
+    linear-gradient(blue, blue); */
+
+  /* animation: rotate 2s linear infinite; */
+  /* animation: pulseBrightness 2s ease-in-out infinite; */
+}
+
+/* ==========Gradient Text Effect================= */
+.gradientText {
+  background: var(
+    --bg-color,
+    linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6)
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: BackgroundMove var(--duration, 3s) linear infinite;
+}
+
+@keyframes BackgroundMove {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes BackgroundMoveTwo {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========Another Effect========== */

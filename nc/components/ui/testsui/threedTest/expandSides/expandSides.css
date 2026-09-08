@@ -1,0 +1,139 @@
+.cube-gallery {
+  --cube-w: 240px;
+  --cube-h: 170px;
+  --gap: 14px;
+  --transition: 700ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 80px;
+  perspective: 1800px;
+}
+
+.cube-scene {
+  position: relative;
+  width: var(--cube-w);
+  height: var(--cube-h);
+  transform-style: preserve-3d;
+}
+
+/* ---------- center cube ---------- */
+
+.cube-center {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #f5a623;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+  transform-style: preserve-3d;
+}
+
+.cube-center img,
+.cube-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- shared panel styles ---------- */
+
+.cube-panel {
+  position: absolute;
+  width: var(--cube-w);
+  height: var(--cube-h);
+  border: 4px solid var(--panel-color, #fff);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition:
+    transform var(--transition),
+    opacity var(--transition);
+  will-change: transform;
+}
+
+/* ---------- TOP panel: hinges off the top edge ---------- */
+
+.cube-panel--top {
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%; /* bottom edge = hinge */
+  transform: translateY(-100%) rotateX(35deg) scale(0.96);
+}
+
+.cube-scene:hover .cube-panel--top {
+  transform: translateY(calc(-100% - var(--gap))) rotateX(55deg) scale(1);
+}
+
+/* ---------- BOTTOM panel: hinges off the bottom edge ---------- */
+
+.cube-panel--bottom {
+  bottom: 0;
+  left: 0;
+  transform-origin: 50% 0%; /* top edge = hinge */
+  transform: translateY(100%) rotateX(-35deg) scale(0.96);
+}
+
+.cube-scene:hover .cube-panel--bottom {
+  transform: translateY(calc(100% + var(--gap))) rotateX(-55deg) scale(1);
+}
+
+/* ---------- LEFT panel: hinges off the left edge ---------- */
+
+.cube-panel--left {
+  top: 0;
+  left: 0;
+  transform-origin: 100% 50%; /* right edge = hinge */
+  transform: translateX(-100%) rotateY(-35deg) scale(0.96);
+  z-index: 3;
+}
+
+.cube-scene:hover .cube-panel--left {
+  transform: translateX(calc(-100% - var(--gap))) rotateY(-55deg) scale(1);
+}
+
+/* ---------- RIGHT panel: hinges off the right edge ---------- */
+
+.cube-panel--right {
+  top: 0;
+  left: 0;
+  transform-origin: 0% 50%; /* left edge = hinge */
+  transform: translateX(100%) rotateY(35deg) scale(0.96);
+  z-index: 4;
+}
+
+.cube-scene:hover .cube-panel--right {
+  transform: translateX(calc(100% + var(--gap))) rotateY(55deg) scale(1);
+}
+
+/* ---------- FAR-RIGHT panel: hinges off the right panel's right edge ---------- */
+
+.cube-panel--far-right {
+  top: 0;
+  left: 0;
+  transform-origin: 0% 50%;
+  transform: translateX(100%) rotateY(45deg) scale(0.9);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.cube-scene:hover .cube-panel--far-right {
+  transform: translateX(calc(200% + (2 * var(--gap)))) rotateY(65deg) scale(1);
+  opacity: 1;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 640px) {
+  .cube-gallery {
+    --cube-w: 150px;
+    --cube-h: 105px;
+    --gap: 8px;
+    padding: 70px 30px;
+  }
+}

@@ -1,0 +1,128 @@
+.cube-gallery {
+  isolation: isolate;
+}
+
+.cube-gallery__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(0, 26, 68, 0.82), rgba(180, 83, 9, 0.42)),
+    url("/gall/14.webp") center / cover;
+  transform: scale(1.04);
+}
+
+.cube-gallery__backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.cube-gallery__glow {
+  position: absolute;
+  width: min(70vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 64%);
+  opacity: 0.82;
+}
+
+.scene {
+  perspective: 1000px;
+  width: clamp(190px, 35vw, 260px);
+  height: clamp(190px, 35vw, 260px);
+}
+
+@keyframes rotate-cube {
+  0% {
+    transform: rotateX(45deg) rotateY(45deg);
+  }
+  25% {
+    transform: rotateX(-45deg) rotateY(45deg);
+  }
+  50% {
+    transform: rotateX(-45deg) rotateY(-45deg);
+  }
+  75% {
+    transform: rotateX(45deg) rotateY(-45deg);
+  }
+  100% {
+    transform: rotateX(45deg) rotateY(45deg);
+  }
+}
+
+.cube {
+  --cube-size: clamp(190px, 35vw, 260px);
+  --cube-depth: calc(var(--cube-size) / 2);
+  width: var(--cube-size);
+  height: var(--cube-size);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate-cube 24s infinite linear;
+}
+
+.cube:hover {
+  animation-play-state: paused;
+}
+
+.side {
+  position: absolute;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 46%);
+  pointer-events: none;
+}
+
+.front {
+  background: transparent;
+  transform: translateZ(var(--cube-depth));
+}
+
+.back {
+  background: transparent;
+  transform: translateZ(calc(-1 * var(--cube-depth)));
+}
+
+.right {
+  background: transparent;
+  transform: translateX(var(--cube-depth)) rotateY(90deg);
+}
+
+.left {
+  background: transparent;
+  transform: translateX(calc(-1 * var(--cube-depth))) rotateY(-90deg);
+}
+
+.top {
+  background: transparent;
+  transform: translateY(calc(-1 * var(--cube-depth))) rotateX(90deg);
+}
+
+.bottom {
+  background: transparent;
+  transform: translateY(var(--cube-depth)) rotateX(-90deg);
+}
+
+/* @media (prefers-reduced-motion: reduce) {
+  .cube {
+    animation-duration: 60s;
+  }
+} */

@@ -1,0 +1,143 @@
+/* .glowDiv:hover {
+  animation-play-state: paused;
+} */
+
+/* .glowBoxOut {
+  border: 2px solid #eff3f8;
+  animation: glowOut 2s ease-in-out infinite;
+}
+
+@keyframes glowOut {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #2d89ef;
+  }
+  50% {
+    box-shadow: 0 0 20px #2d89ef;
+  }
+}
+
+.glowBoxOut2 {
+  border: 2px solid #4def2d;
+  animation: glowOut2 2s ease-in-out infinite;
+}
+
+@keyframes glowOut2 {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #74ef2d;
+  }
+  50% {
+    box-shadow: 0 0 20px #74ef2d;
+  }
+}
+
+.glowBoxIn {
+  position: relative;
+  border: 2px solid #ebeef3;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.glowBoxIn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #74ef2d;
+  animation: glowIn 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+
+@keyframes glowIn {
+  0%,
+  100% {
+    box-shadow: inset 0 0 5px #2d89ef;
+  }
+  50% {
+    box-shadow: inset 0 0 20px #2d89ef;
+  }
+} */
+
+/* ---------------------------------------------------- */
+
+.glowBoxIn {
+  position: relative;
+  border: 2px solid #ebeef3;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.glowBoxIn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: glowIn 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.glowBoxIn.glowOuter::after {
+  animation-name: glowOut;
+}
+
+@keyframes glowIn {
+  0%,
+  100% {
+    box-shadow: inset 0 0 5px var(--glow-color, #2d89ef);
+  }
+  50% {
+    box-shadow: inset 0 0 20px var(--glow-color, #2d89ef);
+  }
+}
+
+@keyframes glowOut {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--glow-color, #2d89ef);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--glow-color, #2d89ef);
+  }
+}
+
+/* -------------------------------------------------- */
+
+/* .glowBox {
+  position: relative;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.glowBox::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #2d89ef 60deg,
+    transparent 120deg
+  );
+  animation: rotate 2s linear infinite;
+}
+
+.glowBox::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+} */

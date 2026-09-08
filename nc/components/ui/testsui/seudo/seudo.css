@@ -1,0 +1,42 @@
+
+
+/* ================================ */
+.seudo4 {
+    position: relative;
+    background: white;
+}
+
+/* .pseudo4 {
+    position: relative;
+    width: 200px;
+    height: 200px;
+} */
+
+.seudo4::before {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e74c3c;
+    filter: blur(10px);
+
+    /* Start at top center */
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Orbit around parent center */
+    transform-origin: 0 100px;
+
+    animation: orbit 3s linear infinite;
+}
+
+@keyframes orbit {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}

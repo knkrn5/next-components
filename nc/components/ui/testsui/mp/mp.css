@@ -1,0 +1,74 @@
+.proximity-root {
+  width: 100vw;
+  height: 100vh;
+  background: #080b12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  cursor: none;
+  user-select: none;
+}
+
+/* ── Grid ── */
+.proximity-grid {
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+
+/* ── Each dot ── */
+.proximity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1a2035;
+  transition: background 0.08s ease, transform 0.12s ease, box-shadow 0.08s ease;
+  will-change: background, transform, box-shadow;
+}
+
+/* ── Custom cursor ── */
+.proximity-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s;
+}
+
+.cursor-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Label ── */
+.proximity-label {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.18);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+}

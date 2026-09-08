@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cinzel:wght@400;500;600;700;900&display=swap');
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.thesis-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d0d 70%);
+  font-family: 'EB Garamond', Georgia, serif;
+  padding: 60px 20px;
+}
+
+/* ─── Book Wrapper (3D perspective) ─── */
+.book-wrapper {
+  perspective: 1200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+/* ─── Book Container ─── */
+.book {
+  position: relative;
+  width: 340px;
+  height: 460px;
+  transform-style: preserve-3d;
+  transform: rotateY(-12deg) rotateX(2deg);
+  filter: drop-shadow(-24px 32px 48px rgba(0,0,0,0.85));
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: rotateY(-6deg) rotateX(1deg) translateY(-8px);
+}
+
+/* ─── Front Cover ─── */
+.book-cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    #1e2a5c 0%,
+    #1a2456 20%,
+    #151d48 50%,
+    #111740 80%,
+    #0e1438 100%
+  );
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 28px 28px;
+  gap: 0;
+
+  /* Cloth texture via CSS */
+  background-image:
+    linear-gradient(160deg, #1e2a5c 0%, #151d48 50%, #0e1438 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.008) 3px,
+      rgba(255,255,255,0.008) 6px
+    );
+  background-blend-mode: normal, overlay, overlay;
+}
+
+/* Sheen highlight on left edge of cover */
+.book-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.02) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Subtle inner border/bevel */
+.book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* ─── Spine ─── */
+.book-spine {
+  position: absolute;
+  left: -42px;
+  top: 0;
+  width: 42px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    #0b1030 0%,
+    #101840 30%,
+    #1a2356 70%,
+    #141c4a 100%
+  );
+  transform-origin: right center;
+  border-radius: 3px 0 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.book-spine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.4) 0%,
+    rgba(0,0,0,0.1) 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+}
+
+.spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #c8a84b;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  white-space: nowrap;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.spine-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(200, 168, 75, 0.4);
+  display: block;
+}
+
+/* ─── Book Bottom Edge ─── */
+.book-bottom {
+  position: absolute;
+  bottom: -8px;
+  left: -42px;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(to bottom, #0e1438, #090e26);
+  border-radius: 0 0 4px 4px;
+  transform: skewX(-1deg);
+}
+
+/* ─── Gold Text Utility ─── */
+.gold {
+  background: linear-gradient(
+    135deg,
+    #c8a84b 0%,
+    #e8cc6a 25%,
+    #f5d97e 45%,
+    #d4a843 65%,
+    #b8913a 80%,
+    #e0c060 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+}
+
+/* ─── Header Section ─── */
+.cover-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.degree-name {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.university-name {
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+}
+
+/* ─── Seal / Crest ─── */
+.cover-seal {
+  width: 88px;
+  height: 88px;
+  margin: 4px 0 20px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.seal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #c8a84b;
+  background: radial-gradient(circle at 40% 35%, #1e2a6a, #0e1240);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(200, 168, 75, 0.25),
+    0 0 14px rgba(200, 168, 75, 0.1),
+    inset 0 0 10px rgba(0,0,0,0.4);
+}
+
+.seal-ring::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 168, 75, 0.35);
+}
+
+/* Rotating text around seal */
+.seal-arc-text {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.seal-icon {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+  position: relative;
+  z-index: 1;
+}
+
+.seal-year {
+  position: absolute;
+  bottom: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* ─── Decorative Rule ─── */
+.cover-rule {
+  width: 70%;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c8a84b, transparent);
+  opacity: 0.5;
+}
+
+.rule-diamond {
+  width: 5px;
+  height: 5px;
+  background: #c8a84b;
+  transform: rotate(45deg);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ─── Thesis Title ─── */
+.cover-title-block {
+  text-align: center;
+  margin-bottom: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.thesis-title {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 260px;
+}
+
+.submission-details {
+  font-family: 'EB Garamond', serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  font-style: italic;
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+/* ─── Author Block ─── */
+.cover-author-block {
+  text-align: center;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.by-label {
+  font-family: 'EB Garamond', serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  font-style: italic;
+  opacity: 0.65;
+  margin-bottom: 2px;
+}
+
+.author-phrase {
+  font-family: 'EB Garamond', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+  margin-bottom: 3px;
+}
+
+.author-name {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.cover-year {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  opacity: 0.8;
+}
+
+/* ─── Editor Panel (right side) ─── */
+.editor-panel {
+  width: 320px;
+  margin-left: 56px;
+  padding: 32px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200, 168, 75, 0.15);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+.editor-panel h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #c8a84b;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(200, 168, 75, 0.2);
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-group label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(200, 168, 75, 0.7);
+  margin-bottom: 5px;
+}
+
+.field-group input,
+.field-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200, 168, 75, 0.2);
+  border-radius: 3px;
+  padding: 8px 10px;
+  color: #e8e0cc;
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+
+.field-group input:focus,
+.field-group textarea:focus {
+  border-color: rgba(200, 168, 75, 0.55);
+}
+
+.field-group textarea {
+  height: 56px;
+  line-height: 1.5;
+}
+
+.editor-hint {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 780px) {
+  .book-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .editor-panel {
+    margin-left: 0;
+    margin-top: 48px;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .book {
+    transform: rotateY(-8deg) rotateX(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book, .book:hover {
+    transition: none;
+    transform: rotateY(-10deg) rotateX(1deg);
+  }
+}

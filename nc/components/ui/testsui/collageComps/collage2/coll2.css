@@ -1,0 +1,254 @@
+/* =============================================
+   PHOTO COLLAGE — Shattered Glass Editorial
+   ============================================= */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&display=swap'); */
+
+/* * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+} */
+
+/* ── Root ───────────────────────────────────── */
+.collage-root {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+/* ── Heading ─────────────────────────────────── */
+.collage-heading {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  letter-spacing: 0.12em;
+  color: #f0ebe0;
+  line-height: 1;
+  margin-bottom: 4px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.collage-heading span {
+  color: #c8a96e; /* warm gold accent — the one bold choice */
+  font-style: italic;
+}
+
+.collage-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+/* ── Grid Canvas ─────────────────────────────── */
+.collage-canvas {
+  position: relative;
+  width: min(900px, 95vw);
+  height: clamp(520px, 65vw, 680px);
+}
+
+/* ── Shared Shard styles ─────────────────────── */
+.shard {
+  position: absolute;
+  overflow: hidden;
+  transition:
+    transform 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+    filter 0.55s ease,
+    box-shadow 0.55s ease;
+  cursor: pointer;
+}
+
+.shard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(200, 169, 110, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Edge highlight — thin gold rim on hover */
+.shard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(200, 169, 110, 0);
+  transition: border-color 0.4s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.shard:hover::before {
+  border-color: rgba(200, 169, 110, 0.7);
+}
+
+.shard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(25%) contrast(1.05);
+  transition:
+    transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+    filter 0.65s ease;
+}
+
+.shard:hover img {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(1.1) brightness(1.04);
+}
+
+.shard:hover {
+  filter: drop-shadow(0 0 20px rgba(200, 169, 110, 0.35))
+    drop-shadow(0 8px 32px rgba(0, 0, 0, 0.7));
+  z-index: 20;
+  transform: scale(1.025) translateY(-4px);
+}
+
+/* ── Individual Shards — clip-paths ─────────── */
+
+/* Shard 1 — Large left pentagon */
+.shard-1 {
+  width: 52%;
+  height: 75%;
+  top: 0;
+  left: 0;
+  clip-path: polygon(0% 0%, 92% 0%, 100% 14%, 85% 100%, 0% 100%);
+  z-index: 4;
+}
+
+/* Shard 2 — Top-right triangle-ish */
+.shard-2 {
+  width: 38%;
+  height: 42%;
+  top: 0;
+  right: 0;
+  clip-path: polygon(10% 0%, 100% 0%, 100% 82%, 0% 100%, 8% 18%);
+  z-index: 3;
+}
+
+/* Shard 3 — Mid-right vertical sliver */
+.shard-3 {
+  width: 26%;
+  height: 58%;
+  top: 38%;
+  right: 13%;
+  clip-path: polygon(20% 0%, 100% 8%, 90% 100%, 0% 88%);
+  z-index: 5;
+}
+
+/* Shard 4 — Bottom-right corner wedge */
+.shard-4 {
+  width: 18%;
+  height: 30%;
+  bottom: 0;
+  right: 0;
+  clip-path: polygon(0% 20%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 2;
+}
+
+/* Shard 5 — Bottom-center strip */
+.shard-5 {
+  width: 48%;
+  height: 28%;
+  bottom: 0;
+  left: 44%;
+  clip-path: polygon(0% 18%, 78% 0%, 100% 100%, 0% 100%);
+  z-index: 3;
+  transform: translateX(-10%);
+}
+
+/* Shard 6 — Small top-center accent */
+.shard-6 {
+  width: 16%;
+  height: 22%;
+  top: 2%;
+  left: 48%;
+  clip-path: polygon(15% 0%, 100% 0%, 80% 100%, 0% 85%);
+  z-index: 6;
+}
+
+/* ── Gap lines (decorative fracture seams) ───── */
+.seam {
+  position: absolute;
+  background: #0a0a0a;
+  z-index: 10;
+  pointer-events: none;
+}
+.seam-v {
+  width: 2px;
+  height: 100%;
+  top: 0;
+}
+.seam-h {
+  height: 2px;
+  width: 100%;
+  left: 0;
+}
+
+/* ── Number labels ────────────────────────────── */
+.shard-label {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.6rem;
+  color: rgba(200, 169, 110, 0.55);
+  line-height: 1;
+  z-index: 10;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.shard:hover .shard-label {
+  color: rgba(200, 169, 110, 0.95);
+}
+
+/* ── Caption strip ────────────────────────────── */
+.collage-caption {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #3a3a3a;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.collage-caption::before,
+.collage-caption::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #c8a96e44, transparent);
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 600px) {
+  .collage-canvas {
+    height: clamp(360px, 120vw, 520px);
+  }
+
+  .collage-heading {
+    font-size: 3.2rem;
+  }
+
+  .shard-6 {
+    display: none;
+  }
+}
